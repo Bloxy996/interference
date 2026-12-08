@@ -1,0 +1,42 @@
+name: publish to itch.io
+
+on:
+  push:
+    branches: [main]
+
+env:
+  GODOT_VERSION: "4.7.2"
+  ITCH_TARGET: bloxix/interference
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install godot and export templates
+        run: |
+          BASE=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          wget -q $BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          wget -q $BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz -d tpz
+          mv tpz/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: export
+        run: |
+          mkdir -p build/web build/windows
+          godot --headless --import
+          godot --headless --export-release "Web" build/web/index.html
+          godot --headless --export-release "Windows Desktop" build/windows/interference.exe
+
+      - name: push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip && chmod +x butler
+          ./butler push build/web     $ITCH_TARGET:web     --userversion ${{ github.sha }}
+          ./butler push build/windows $ITCH_TARGET:windows --userversion ${{ github.sha }}
