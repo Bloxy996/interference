@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cdm3iccg3nkli"]
+
+[ext_resource type="Script" uid="uid://coffxx2csttkv" path="res://src/components/camera_iso/camera_iso.gd" id="1_lhfkt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gx2hk"]
+
+[node name="IsoCamera" type="Node3D" unique_id=364097942]
+script = ExtResource("1_lhfkt")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1758066000]
+shape = SubResource("SphereShape3D_gx2hk")
+spring_length = 20.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=542799406]
+projection = 1
+size = 8.0
