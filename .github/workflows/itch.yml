@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: install godot and export templates
+      - name: install Godot and export templates
         run: |
           BASE=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
           wget -q $BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
@@ -36,7 +36,7 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
-          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip && chmod +x butler
           ./butler push build/web     $ITCH_TARGET:web     --userversion ${{ github.sha }}
           ./butler push build/windows $ITCH_TARGET:windows --userversion ${{ github.sha }}
