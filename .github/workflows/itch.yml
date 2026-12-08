@@ -2,7 +2,7 @@ name: publish to itch.io
 
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
 
 env:
   GODOT_VERSION: "4.7.2"
@@ -38,5 +38,6 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip && chmod +x butler
-          ./butler push build/web     $ITCH_TARGET:web     --userversion ${{ github.sha }}
-          ./butler push build/windows $ITCH_TARGET:windows --userversion ${{ github.sha }}
+          VERSION="${GITHUB_REF_NAME#v}"
+          ./butler push build/web     $ITCH_TARGET:web     --userversion "$VERSION"
+          ./butler push build/windows $ITCH_TARGET:windows --userversion "$VERSION"
