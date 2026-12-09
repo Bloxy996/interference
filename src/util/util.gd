@@ -1,3 +1,4 @@
+#TODO: big docs explaining what each class does will be written up here for each
 ##general utility functions to use
 class_name Util extends Object
 

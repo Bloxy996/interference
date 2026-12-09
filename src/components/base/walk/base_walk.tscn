@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c3tu3bv4vvp76"]
+
+[ext_resource type="Script" uid="uid://donlknoel5t7p" path="res://src/components/base/walk/base_walk.gd" id="1_5mv5q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sw6xu"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gx2hk"]
+size = Vector3(1, 0.5, 1)
+
+[node name="WalkBase" type="RigidBody3D" unique_id=1127896951]
+mass = 10.0
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_5mv5q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1548576287]
+shape = SubResource("BoxShape3D_sw6xu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1257970565]
+mesh = SubResource("BoxMesh_gx2hk")

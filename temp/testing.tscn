@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dg8dm1yqvfslg"]
 
 [ext_resource type="PackedScene" uid="uid://cdm3iccg3nkli" path="res://src/components/camera_iso/camera_iso.tscn" id="1_mxipk"]
+[ext_resource type="PackedScene" uid="uid://c3tu3bv4vvp76" path="res://src/components/base/walk/base_walk.tscn" id="2_sw6xu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ecot8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,7 +26,41 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1806220125]
-size = Vector3(5, 1, 5)
+use_collision = true
+size = Vector3(5, 1, 10)
 
-[node name="Camera" parent="." unique_id=364097942 instance=ExtResource("1_mxipk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1901260079]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, -5)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=836721686]
+transform = Transform3D(1, 0, 0, 0, 0.86602545, -0.50000006, 0, 0.50000006, 0.86602545, 0, 3, -12)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1605623425]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.7071068, 0, 0.7071068, 0.70710677, 0, 3, -12)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=134827647]
+transform = Transform3D(1, 0, 0, 0, 0.49999994, -0.86602545, 0, 0.86602545, 0.49999994, 0, 5, -14)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1259376246]
+transform = Transform3D(1, 0, 0, 0, 0.25881898, -0.9659258, 0, 0.9659258, 0.25881898, 0, 6, -15)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=732835348]
+transform = Transform3D(1, 0, 0, 0, -5.9604645e-08, -0.99999994, 0, 0.99999994, -5.9604645e-08, 0, 8, -16)
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="WalkBase" parent="." unique_id=1127896951 instance=ExtResource("2_sw6xu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera" parent="WalkBase" unique_id=364097942 instance=ExtResource("1_mxipk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
