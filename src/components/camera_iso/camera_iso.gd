@@ -1,7 +1,7 @@
 ##an isometric camera with rotational and zoom smooting
 class_name IsoCamera extends Node3D
 
-#TODO: add zoom thingy
+#TODO: add scope thingy
 
 @export_range(0.0, 1.0, 0.001) var ratio: float = 0.1 ##how much distance or rotation is closed in 1 second for yaw, pitch, and zoom (camera size)
 @export_group("Rotation")
@@ -27,9 +27,6 @@ var _top: Vector3 ##the target offset position the arm goes to
 func _init() -> void: top_level = true #so rotations dont get messed up with the object its following
 
 func _process(delta: float) -> void:
-	yaw_by(Input.get_axis("cam_left", "cam_right")) #NOTE for testing
-	zoom_by(Input.get_axis("cam_in", "cam_out")) #NOTE also for testing
-	set_offset(screen_to_ground(get_viewport().get_mouse_position())) #NOTE also for testing
 	var w: float = Util.exp_lerp_weight(ratio, delta) #converts the ratio into a weight for lerping
 	position = position.lerp(get_parent().global_position, w) #TODO get_parent is expensive
 	rotation.y = lerp_angle(rotation.y, _try, w) #lerp yaw and pitch
@@ -55,3 +52,5 @@ func screen_to_ground(screen_pos: Vector2) -> Vector3:
 		cam.project_ray_origin(screen_pos), #where the line starts on the viewport in 3D space from the pixel coordinates
 		cam.project_ray_normal(screen_pos)) #direction the line travels, should be the same for all pixels
 	return hit if hit != null else Vector3.INF #if it's not valid, make it infinte
+
+func get_yaw() -> float: return _try

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cdm3iccg3nkli" path="res://src/components/camera_iso/camera_iso.tscn" id="1_mxipk"]
 [ext_resource type="PackedScene" uid="uid://c3tu3bv4vvp76" path="res://src/components/base/walk/base_walk.tscn" id="2_sw6xu"]
+[ext_resource type="Script" uid="uid://camu07gd763sa" path="res://src/components/controller/controller_user.gd" id="3_qqcmh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ecot8"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -64,3 +65,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Camera" parent="WalkBase" unique_id=364097942 instance=ExtResource("1_mxipk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Controller" type="Node" parent="WalkBase" unique_id=1615603327 node_paths=PackedStringArray("iso_cam", "walk_base")]
+script = ExtResource("3_qqcmh")
+iso_cam = NodePath("../Camera")
+walk_base = NodePath("..")

@@ -4,16 +4,13 @@ class_name WalkBase extends RigidBody3D
 #TODO should probaly be put in util.physics or something / always oppisote of gravity vector from project settings
 const WORLD_UP: Vector3 = Vector3.UP ##the up vector of the game world
 
-@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var speed: float = 100.0 ##the speed to move at
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var speed: float = 50.0 ##the speed to move at
 @export_group("Stabalizer")
 @export var stabilize_strength: float = 10.0 ##amount to rotate the body to stabalize
 @export var stabilize_damping: float = 2.0 ##damping to slow down stabalization
 
 var _normal: Vector3 ##the vector pointing out of the floor the body is currently on; is the closest to the body's up
 var _colliding: bool ##if the body is touching a collision shape
-
-func _process(_delta: float) -> void:
-	surface_move(Input.get_vector("left", "right", "forward", "back")) #NOTE for testing
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var local_up: Vector3 = global_transform.basis.y
