@@ -1,13 +1,14 @@
 ##module that allows 4DOF movement across any surface
-class_name WalkBase extends RigidBody3D
+class_name WalkBaseModule extends BaseModule
 
 #TODO should probaly be put in util.physics or something / always oppisote of gravity vector from project settings
 const WORLD_UP: Vector3 = Vector3.UP ##the up vector of the game world
 
-@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var speed: float = 50.0 ##the speed to move at
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var speed: float = 10.0 ##the speed to move at
+@export_custom(PROPERTY_HINT_NONE, "suffix:m/s^2") var accel: float = 40.0 ##how quickly it gets to the speed to move at
 @export_group("Stabalizer")
-@export var stabilize_strength: float = 10.0 ##amount to rotate the body to stabalize
-@export var stabilize_damping: float = 2.0 ##damping to slow down stabalization
+@export var stabilize_strength: float = 100.0 ##amount to rotate the body to stabalize
+@export var stabilize_damping: float = 5.0 ##damping to slow down stabalization
 
 var _normal: Vector3 ##the vector pointing out of the floor the body is currently on; is the closest to the body's up
 var _colliding: bool ##if the body is touching a collision shape
@@ -27,12 +28,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	else: _normal = WORLD_UP #if not in contact, it becomes the world up
 	_colliding = state.get_contact_count() > 0 #is colliding if in contact with something
 	if _colliding: apply_torque( #stablization only happens when on a surface
+		#TODO work on the stabalizer later
 		(local_up.cross(_normal) * stabilize_strength - #proportioal gain torwards the normal of the surface
-		state.angular_velocity.slide(local_up) * stabilize_damping) #damping that is calculated only in relation to the local up's angular velocity
-		 * state.step * mass) #multiply by delta and mass to convert acceleration -> torque
+		state.angular_velocity.slide(local_up) * stabilize_damping) * #damping that is calculated only in relation to the local up's angular velocity
+		state.inverse_inertia_tensor.inverse()) #multiply by inertia to convert acceleration -> torque
 
-##move the body using a direction across a surface
-func surface_move(direction: Vector2) -> void: 
+##move the body using a world-space direction across the surface its on
+func move(dir: Vector3) -> void: 
 	if _colliding: apply_central_force( #movement only when on a surface... because it's surface movement
-		(global_transform.basis.x * direction.x + global_transform.basis.z * direction.y) #get the direction of movement local to the body
-		.slide(_normal).normalized() * mass * speed) #project that movement onto the surface the body is on
+		(dir.slide(_normal).normalized() #project the direction onto the surface the body is on
+		 * speed - linear_velocity.slide(_normal) #get the difference between that desired speed and the current speed as how much to accelerate by
+		).limit_length(accel * get_physics_process_delta_time()) / get_physics_process_delta_time() * mass) #limits the acceleration and converts it to a force using mass

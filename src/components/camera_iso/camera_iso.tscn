@@ -4,7 +4,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vymhs"]
 
-[node name="IsoCamera" type="Node3D" unique_id=364097942]
+[node name="IsoCameraModule" type="Node3D" unique_id=364097942]
 script = ExtResource("1_lhfkt")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1758066000]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dv154a6of31kf"]
+
+[ext_resource type="Script" uid="uid://bl8txkmxpqu17" path="res://src/components/module/base/turret/module_base_turret.gd" id="1_y61vq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l3uq4"]
+size = Vector3(1, 0.1, 1)
+
+[node name="TurretBaseModule" type="RigidBody3D" unique_id=1183864607]
+mass = 10.0
+script = ExtResource("1_y61vq")
+
+[node name="yaw" type="CollisionShape3D" parent="." unique_id=862045979]
+shape = SubResource("BoxShape3D_l3uq4")
+
+[node name="pitch" type="Node3D" parent="yaw" unique_id=1490739213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

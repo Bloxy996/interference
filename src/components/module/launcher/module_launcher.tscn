@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cq7js76vcypr0"]
+
+[ext_resource type="Script" uid="uid://c254b750vhu5g" path="res://src/components/module/launcher/module_launcher.gd" id="1_4cxpy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4cxpy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i60ub"]
+size = Vector3(0.1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gnwcq"]
+
+[node name="LauncherModule" type="RigidBody3D" unique_id=79055707]
+mass = 10.0
+script = ExtResource("1_4cxpy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1742740814]
+mesh = SubResource("BoxMesh_4cxpy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1415683082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("BoxMesh_i60ub")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1921292638]
+shape = SubResource("BoxShape3D_gnwcq")

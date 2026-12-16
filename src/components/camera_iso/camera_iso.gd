@@ -3,6 +3,7 @@ class_name IsoCamera extends Node3D
 
 #TODO: add scope thingy
 
+@export var target: Node3D ##the node to follow
 @export_range(0.0, 1.0, 0.001) var ratio: float = 0.1 ##how much distance or rotation is closed in 1 second for yaw, pitch, and zoom (camera size)
 @export_group("Rotation")
 @export_custom(PROPERTY_HINT_NONE, "suffix:deg") var initial_pitch: float = -45.0 ##the pitch to begin at
@@ -28,7 +29,7 @@ func _init() -> void: top_level = true #so rotations dont get messed up with the
 
 func _process(delta: float) -> void:
 	var w: float = Util.exp_lerp_weight(ratio, delta) #converts the ratio into a weight for lerping
-	position = position.lerp(get_parent().global_position, w) #TODO get_parent is expensive
+	position = position.lerp(target.global_position, w)
 	rotation.y = lerp_angle(rotation.y, _try, w) #lerp yaw and pitch
 	arm.rotation.x = lerp_angle(arm.rotation.x, _trx, w)
 	if _top.is_finite(): arm.position = arm.position.lerp( #lerp the arm to the offset if it's valid
@@ -45,7 +46,7 @@ func zoom_by(amt: float) -> void: _tcs = clampf(_tcs + amt * zoom_speed, zoom_ra
 ##sets the offset that the camera's arm goes to
 func set_offset(world_pos: Vector3) -> void: _top = world_pos
 
-##converts a position on the viewport to a 3D global position
+##converts a position on the viewport to a 3D global position on the camera's base's plane of existence
 func screen_to_ground(screen_pos: Vector2) -> Vector3:
 	#the plane is a infite flat surface at the camera base's altitude, an instesection is found from a raycast and this plane
 	var hit: Variant = Plane(Vector3.UP, global_position.y).intersects_ray(
@@ -53,4 +54,11 @@ func screen_to_ground(screen_pos: Vector2) -> Vector3:
 		cam.project_ray_normal(screen_pos)) #direction the line travels, should be the same for all pixels
 	return hit if hit != null else Vector3.INF #if it's not valid, make it infinte
 
-func get_yaw() -> float: return _try
+##converts a position on the viewport to a 3D global position via a raycast from the camera into the world
+func screen_to_world(screen_pos: Vector2, exclude: Array[RID] = []) -> Vector3:
+	var from: Vector3 = cam.project_ray_origin(screen_pos)
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		from, from + cam.project_ray_normal(screen_pos) * cam.far) #same ray as the plane version, just long enough to reach the world
+	query.exclude = exclude #prevents the ray from hitting things it should not hit
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.position if not hit.is_empty() else screen_to_ground(screen_pos) #returns the hit, but if none, use the plane version

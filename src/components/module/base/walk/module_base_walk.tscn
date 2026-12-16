@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c3tu3bv4vvp76"]
+
+[ext_resource type="Script" uid="uid://donlknoel5t7p" path="res://src/components/module/base/walk/module_base_walk.gd" id="1_5ic4u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sw6xu"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gx2hk"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ic4u"]
+size = Vector3(0.05, 0.6, 0.4)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_arj5q"]
+radius = 0.3
+
+[node name="WalkBaseModule" type="RigidBody3D" unique_id=1127896951]
+mass = 10.0
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_5ic4u")
+speed = null
+accel = null
+stabilize_strength = null
+stabilize_damping = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1548576287]
+shape = SubResource("BoxShape3D_sw6xu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1257970565]
+mesh = SubResource("BoxMesh_gx2hk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1309701153]
+transform = Transform3D(0.664463, 0.24184474, 0.70710677, -0.34202012, 0.9396926, 0, -0.664463, -0.24184474, 0.70710677, -0.6, 0, 0.6)
+mesh = SubResource("BoxMesh_5ic4u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=2104157677]
+transform = Transform3D(0.664463, 0.24184474, 0.70710677, -0.34202012, 0.9396926, 0, -0.664463, -0.24184474, 0.70710677, -0.6, 0, 0.6)
+shape = SubResource("SphereShape3D_arj5q")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=89448864]
+transform = Transform3D(0.6644629, -0.24184474, 0.7071067, 0.3420201, 0.9396926, 0, -0.6644629, 0.24184474, 0.7071067, 0.6, 0, -0.6)
+mesh = SubResource("BoxMesh_5ic4u")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=188689924]
+transform = Transform3D(0.6644629, -0.24184474, 0.7071067, 0.3420201, 0.9396926, 0, -0.6644629, 0.24184474, 0.7071067, 0.6, 0, -0.6)
+shape = SubResource("SphereShape3D_arj5q")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=874187013]
+transform = Transform3D(-0.664463, -0.24184467, 0.70710665, -0.34202006, 0.9396926, 0, -0.6644629, -0.24184473, -0.70710677, 0.6, 0, 0.6)
+mesh = SubResource("BoxMesh_5ic4u")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1010736075]
+transform = Transform3D(-0.664463, -0.24184467, 0.70710665, -0.34202006, 0.9396926, 0, -0.6644629, -0.24184473, -0.70710677, 0.6, 0, 0.6)
+shape = SubResource("SphereShape3D_arj5q")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=456768160]
+transform = Transform3D(-0.6644629, 0.24184477, 0.7071067, 0.34202006, 0.93969256, 0, -0.66446286, 0.24184473, -0.70710677, -0.6, 0, -0.6)
+mesh = SubResource("BoxMesh_5ic4u")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=56752219]
+transform = Transform3D(-0.6644629, 0.24184477, 0.7071067, 0.34202006, 0.93969256, 0, -0.66446286, 0.24184473, -0.70710677, -0.6, 0, -0.6)
+shape = SubResource("SphereShape3D_arj5q")
