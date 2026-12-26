@@ -3,15 +3,23 @@
 
 #TODO next I want to handle connections cleanly (mounting ports, possibly?)
 
+@export var tags: Array[StringName] ##identification used for `Controller`s
+@export var heat_cooldown: float = 0.1 ##how much the heat goes down per second
+
 var _host: Module ##the module this one is mounted onto
 var _root: Module ##top module above this one, the only simulated body in its family
 
 var _mounted: Array[Module] ##modules currently mounted on this one
 var _proxies: Dictionary[CollisionShape3D, CollisionShape3D] ##shape on the module -> shape on the root for actual collsions
 
-func _init() -> void: freeze_mode = FREEZE_MODE_KINEMATIC #all modules begin not being able to move
+var _heat: float = 0.0: ##how hot the module is; at 1.0, the module is unusable
+	set(v): _heat = clampf(v, 0.0, 1.0) #keeps it within 0-1
+
+func _init() -> void: 
+	freeze_mode = FREEZE_MODE_KINEMATIC #all modules begin not being able to move
 
 func _enter_tree() -> void:
+	if not get_tree().physics_frame.is_connected(_decrement_heat): get_tree().physics_frame.connect(_decrement_heat) #decrements heat per physics frame
 	var host: Module = _find_host() #find the parent module
 	freeze = host != null #nothing above it means it's the root module
 	if host: mount.call_deferred(host) #mount onto the parent module
@@ -22,7 +30,7 @@ func _exit_tree() -> void: _release() #make the parent module forget this one wh
 func mount(host: Module) -> void:
 	if _host: return #a mounted module cant be mounted again because it is already mounted...
 	_host = host #give it a new host
-	_root = _find_root() #gets the root
+	_root = find_root(self) #gets the root
 	host._mounted.append(self) #let the host know that this module is mounted onto it
 	host._add_mass(mass) #add this module's mass onto the host
 	add_collision_exception_with(_root) #so the carried module can't shove its own root
@@ -41,7 +49,7 @@ func mount(host: Module) -> void:
 ##takes a module off of a host and reparents it to level (if null, reparents to the scene root)
 func detach(level: Node = null) -> void:
 	if not _host: return #if there is no host, this doesnt need to run since there's nothing much to change
-	var root: Module = _find_root() #save the root here because it's going to dissapear soon
+	var root: Module = find_root(self) #save the root here because it's going to dissapear soon
 	var offset: Vector3 = global_position - root.global_position #record the offset from the root because that'll also disspaear soon
 	reparent(level if level else get_tree().current_scene) #reparent to level or scene root, enter/exit tree will handle resetting stuff
 	#match the linear and angular velocities the module was last at (some angular of the root is converted into linear on offset vector, think of throwing a ball)
@@ -84,9 +92,9 @@ func _find_host() -> Module:
 	return null
 
 ##returns the Module parent that doesnt have a host; this one is unfrozen
-func _find_root() -> Module:
+static func find_root(begin: Node) -> Module:
 	var root: Module = null
-	var node: Node = get_parent()
+	var node: Node = begin.get_parent()
 	while node:
 		if node is Module: root = node
 		node = node.get_parent()
@@ -96,3 +104,19 @@ func _find_root() -> Module:
 func _add_mass(delta: float) -> void:
 	mass += delta
 	if _host: _host._add_mass(delta)
+
+##all the modules mounted onto this one (recursive)
+func get_family() -> Array[Module]:
+	var modules: Array[Module] = [self]
+	for m: Module in _mounted: modules.append_array(m.get_family())
+	return modules
+
+##RIDs of this module and everything mounted on it
+func get_family_rids() -> Array[RID]:
+	var rids: Array[RID] = [] #temp array made so that the returned type is actually `Array[RID]`
+	rids.assign(get_family().map(func(module: Module) -> RID: return module.get_rid()))
+	return rids
+
+##decreases the heat of the module by its cooldown per second; run this once per physics frame
+func _decrement_heat() -> void:
+	if _heat > 0.0: _heat -= heat_cooldown * get_physics_process_delta_time()

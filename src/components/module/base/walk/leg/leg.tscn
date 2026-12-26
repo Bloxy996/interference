@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://d41eqt6v58kg"]
+
+[ext_resource type="Script" uid="uid://7ovb0dyugwyq" path="res://src/components/module/base/walk/leg/leg.gd" id="1_exvp3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_exvp3"]
+size = Vector3(0.05, 0.6, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51ig3"]
+size = Vector3(0.1, 1.2, 0.4)
+
+[node name="Leg" type="Node3D" unique_id=586786751]
+script = ExtResource("1_exvp3")
+thigh_length = 0.6
+shin_length = 1.0
+
+[node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=1495972221]
+modifier_callback_mode_process = 0
+bones/0/name = "hip"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/name = "knee"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, -0.6, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/name = "foot"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, -1, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+
+[node name="hip" type="BoneAttachment3D" parent="Skeleton3D" unique_id=937969964]
+bone_name = "hip"
+bone_idx = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Skeleton3D/hip" unique_id=1423351113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("BoxMesh_exvp3")
+
+[node name="knee" type="BoneAttachment3D" parent="Skeleton3D" unique_id=256300556]
+bone_name = "knee"
+bone_idx = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Skeleton3D/knee" unique_id=1090571611]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("BoxMesh_51ig3")
+
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="Skeleton3D" unique_id=1074861932]
+setting_count = 1
+settings/0/target_node = NodePath("../../Target")
+settings/0/pole_node = NodePath("../../Pole")
+settings/0/root_bone_name = "hip"
+settings/0/root_bone = 0
+settings/0/middle_bone_name = "knee"
+settings/0/middle_bone = 1
+settings/0/pole_direction = 1
+settings/0/end_bone_name = "foot"
+settings/0/end_bone = 2
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="Target" type="Node3D" parent="." unique_id=1567606636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8498144, -0.23791963, -0.0927937)
+
+[node name="Pole" type="Node3D" parent="." unique_id=1111219445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0)

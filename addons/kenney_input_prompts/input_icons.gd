@@ -1,0 +1,120 @@
+##key and mouse icons (from https://github.com/tanuki-billie/kenney-input-prompts), each stored as a [fill, outline] pair
+class_name InputIcons
+
+const FOLDER_PATH: String = "res://addons/kenney_input_prompts/Keyboard & Mouse/Default/" ##path to all the icons
+
+enum Style { FILL, OUTLINE } ##which style of icon is desired
+
+const KEYS: Dictionary[Key, Array] = { ##all of the icons for they keyboard
+	KEY_A: [preload(FOLDER_PATH + "keyboard_a.png"), preload(FOLDER_PATH + "keyboard_a_outline.png")],
+	KEY_B: [preload(FOLDER_PATH + "keyboard_b.png"), preload(FOLDER_PATH + "keyboard_b_outline.png")],
+	KEY_C: [preload(FOLDER_PATH + "keyboard_c.png"), preload(FOLDER_PATH + "keyboard_c_outline.png")],
+	KEY_D: [preload(FOLDER_PATH + "keyboard_d.png"), preload(FOLDER_PATH + "keyboard_d_outline.png")],
+	KEY_E: [preload(FOLDER_PATH + "keyboard_e.png"), preload(FOLDER_PATH + "keyboard_e_outline.png")],
+	KEY_F: [preload(FOLDER_PATH + "keyboard_f.png"), preload(FOLDER_PATH + "keyboard_f_outline.png")],
+	KEY_G: [preload(FOLDER_PATH + "keyboard_g.png"), preload(FOLDER_PATH + "keyboard_g_outline.png")],
+	KEY_H: [preload(FOLDER_PATH + "keyboard_h.png"), preload(FOLDER_PATH + "keyboard_h_outline.png")],
+	KEY_I: [preload(FOLDER_PATH + "keyboard_i.png"), preload(FOLDER_PATH + "keyboard_i_outline.png")],
+	KEY_J: [preload(FOLDER_PATH + "keyboard_j.png"), preload(FOLDER_PATH + "keyboard_j_outline.png")],
+	KEY_K: [preload(FOLDER_PATH + "keyboard_k.png"), preload(FOLDER_PATH + "keyboard_k_outline.png")],
+	KEY_L: [preload(FOLDER_PATH + "keyboard_l.png"), preload(FOLDER_PATH + "keyboard_l_outline.png")],
+	KEY_M: [preload(FOLDER_PATH + "keyboard_m.png"), preload(FOLDER_PATH + "keyboard_m_outline.png")],
+	KEY_N: [preload(FOLDER_PATH + "keyboard_n.png"), preload(FOLDER_PATH + "keyboard_n_outline.png")],
+	KEY_O: [preload(FOLDER_PATH + "keyboard_o.png"), preload(FOLDER_PATH + "keyboard_o_outline.png")],
+	KEY_P: [preload(FOLDER_PATH + "keyboard_p.png"), preload(FOLDER_PATH + "keyboard_p_outline.png")],
+	KEY_Q: [preload(FOLDER_PATH + "keyboard_q.png"), preload(FOLDER_PATH + "keyboard_q_outline.png")],
+	KEY_R: [preload(FOLDER_PATH + "keyboard_r.png"), preload(FOLDER_PATH + "keyboard_r_outline.png")],
+	KEY_S: [preload(FOLDER_PATH + "keyboard_s.png"), preload(FOLDER_PATH + "keyboard_s_outline.png")],
+	KEY_T: [preload(FOLDER_PATH + "keyboard_t.png"), preload(FOLDER_PATH + "keyboard_t_outline.png")],
+	KEY_U: [preload(FOLDER_PATH + "keyboard_u.png"), preload(FOLDER_PATH + "keyboard_u_outline.png")],
+	KEY_V: [preload(FOLDER_PATH + "keyboard_v.png"), preload(FOLDER_PATH + "keyboard_v_outline.png")],
+	KEY_W: [preload(FOLDER_PATH + "keyboard_w.png"), preload(FOLDER_PATH + "keyboard_w_outline.png")],
+	KEY_X: [preload(FOLDER_PATH + "keyboard_x.png"), preload(FOLDER_PATH + "keyboard_x_outline.png")],
+	KEY_Y: [preload(FOLDER_PATH + "keyboard_y.png"), preload(FOLDER_PATH + "keyboard_y_outline.png")],
+	KEY_Z: [preload(FOLDER_PATH + "keyboard_z.png"), preload(FOLDER_PATH + "keyboard_z_outline.png")],
+	KEY_0: [preload(FOLDER_PATH + "keyboard_0.png"), preload(FOLDER_PATH + "keyboard_0_outline.png")],
+	KEY_1: [preload(FOLDER_PATH + "keyboard_1.png"), preload(FOLDER_PATH + "keyboard_1_outline.png")],
+	KEY_2: [preload(FOLDER_PATH + "keyboard_2.png"), preload(FOLDER_PATH + "keyboard_2_outline.png")],
+	KEY_3: [preload(FOLDER_PATH + "keyboard_3.png"), preload(FOLDER_PATH + "keyboard_3_outline.png")],
+	KEY_4: [preload(FOLDER_PATH + "keyboard_4.png"), preload(FOLDER_PATH + "keyboard_4_outline.png")],
+	KEY_5: [preload(FOLDER_PATH + "keyboard_5.png"), preload(FOLDER_PATH + "keyboard_5_outline.png")],
+	KEY_6: [preload(FOLDER_PATH + "keyboard_6.png"), preload(FOLDER_PATH + "keyboard_6_outline.png")],
+	KEY_7: [preload(FOLDER_PATH + "keyboard_7.png"), preload(FOLDER_PATH + "keyboard_7_outline.png")],
+	KEY_8: [preload(FOLDER_PATH + "keyboard_8.png"), preload(FOLDER_PATH + "keyboard_8_outline.png")],
+	KEY_9: [preload(FOLDER_PATH + "keyboard_9.png"), preload(FOLDER_PATH + "keyboard_9_outline.png")],
+	KEY_F1: [preload(FOLDER_PATH + "keyboard_f1.png"), preload(FOLDER_PATH + "keyboard_f1_outline.png")],
+	KEY_F2: [preload(FOLDER_PATH + "keyboard_f2.png"), preload(FOLDER_PATH + "keyboard_f2_outline.png")],
+	KEY_F3: [preload(FOLDER_PATH + "keyboard_f3.png"), preload(FOLDER_PATH + "keyboard_f3_outline.png")],
+	KEY_F4: [preload(FOLDER_PATH + "keyboard_f4.png"), preload(FOLDER_PATH + "keyboard_f4_outline.png")],
+	KEY_F5: [preload(FOLDER_PATH + "keyboard_f5.png"), preload(FOLDER_PATH + "keyboard_f5_outline.png")],
+	KEY_F6: [preload(FOLDER_PATH + "keyboard_f6.png"), preload(FOLDER_PATH + "keyboard_f6_outline.png")],
+	KEY_F7: [preload(FOLDER_PATH + "keyboard_f7.png"), preload(FOLDER_PATH + "keyboard_f7_outline.png")],
+	KEY_F8: [preload(FOLDER_PATH + "keyboard_f8.png"), preload(FOLDER_PATH + "keyboard_f8_outline.png")],
+	KEY_F9: [preload(FOLDER_PATH + "keyboard_f9.png"), preload(FOLDER_PATH + "keyboard_f9_outline.png")],
+	KEY_F10: [preload(FOLDER_PATH + "keyboard_f10.png"), preload(FOLDER_PATH + "keyboard_f10_outline.png")],
+	KEY_F11: [preload(FOLDER_PATH + "keyboard_f11.png"), preload(FOLDER_PATH + "keyboard_f11_outline.png")],
+	KEY_F12: [preload(FOLDER_PATH + "keyboard_f12.png"), preload(FOLDER_PATH + "keyboard_f12_outline.png")],
+	KEY_ESCAPE: [preload(FOLDER_PATH + "keyboard_escape.png"), preload(FOLDER_PATH + "keyboard_escape_outline.png")],
+	KEY_TAB: [preload(FOLDER_PATH + "keyboard_tab.png"), preload(FOLDER_PATH + "keyboard_tab_outline.png")],
+	KEY_BACKSPACE: [preload(FOLDER_PATH + "keyboard_backspace.png"), preload(FOLDER_PATH + "keyboard_backspace_outline.png")],
+	KEY_ENTER: [preload(FOLDER_PATH + "keyboard_enter.png"), preload(FOLDER_PATH + "keyboard_enter_outline.png")],
+	KEY_KP_ENTER: [preload(FOLDER_PATH + "keyboard_numpad_enter.png"), preload(FOLDER_PATH + "keyboard_numpad_enter_outline.png")],
+	KEY_INSERT: [preload(FOLDER_PATH + "keyboard_insert.png"), preload(FOLDER_PATH + "keyboard_insert_outline.png")],
+	KEY_DELETE: [preload(FOLDER_PATH + "keyboard_delete.png"), preload(FOLDER_PATH + "keyboard_delete_outline.png")],
+	KEY_PRINT: [preload(FOLDER_PATH + "keyboard_printscreen.png"), preload(FOLDER_PATH + "keyboard_printscreen_outline.png")],
+	KEY_HOME: [preload(FOLDER_PATH + "keyboard_home.png"), preload(FOLDER_PATH + "keyboard_home_outline.png")],
+	KEY_END: [preload(FOLDER_PATH + "keyboard_end.png"), preload(FOLDER_PATH + "keyboard_end_outline.png")],
+	KEY_PAGEUP: [preload(FOLDER_PATH + "keyboard_page_up.png"), preload(FOLDER_PATH + "keyboard_page_up_outline.png")],
+	KEY_PAGEDOWN: [preload(FOLDER_PATH + "keyboard_page_down.png"), preload(FOLDER_PATH + "keyboard_page_down_outline.png")],
+	KEY_LEFT: [preload(FOLDER_PATH + "keyboard_arrow_left.png"), preload(FOLDER_PATH + "keyboard_arrow_left_outline.png")],
+	KEY_RIGHT: [preload(FOLDER_PATH + "keyboard_arrow_right.png"), preload(FOLDER_PATH + "keyboard_arrow_right_outline.png")],
+	KEY_UP: [preload(FOLDER_PATH + "keyboard_arrow_up.png"), preload(FOLDER_PATH + "keyboard_arrow_up_outline.png")],
+	KEY_DOWN: [preload(FOLDER_PATH + "keyboard_arrow_down.png"), preload(FOLDER_PATH + "keyboard_arrow_down_outline.png")],
+	KEY_SHIFT: [preload(FOLDER_PATH + "keyboard_shift.png"), preload(FOLDER_PATH + "keyboard_shift_outline.png")],
+	KEY_CTRL: [preload(FOLDER_PATH + "keyboard_ctrl.png"), preload(FOLDER_PATH + "keyboard_ctrl_outline.png")],
+	KEY_ALT: [preload(FOLDER_PATH + "keyboard_alt.png"), preload(FOLDER_PATH + "keyboard_alt_outline.png")],
+	KEY_META: [preload(FOLDER_PATH + "keyboard_win.png"), preload(FOLDER_PATH + "keyboard_win_outline.png")],
+	KEY_CAPSLOCK: [preload(FOLDER_PATH + "keyboard_capslock.png"), preload(FOLDER_PATH + "keyboard_capslock_outline.png")],
+	KEY_NUMLOCK: [preload(FOLDER_PATH + "keyboard_numlock.png"), preload(FOLDER_PATH + "keyboard_numlock_outline.png")],
+	KEY_KP_ADD: [preload(FOLDER_PATH + "keyboard_numpad_plus.png"), preload(FOLDER_PATH + "keyboard_numpad_plus_outline.png")],
+	KEY_SPACE: [preload(FOLDER_PATH + "keyboard_space.png"), preload(FOLDER_PATH + "keyboard_space_outline.png")],
+	KEY_EXCLAM: [preload(FOLDER_PATH + "keyboard_exclamation.png"), preload(FOLDER_PATH + "keyboard_exclamation_outline.png")],
+	KEY_QUOTEDBL: [preload(FOLDER_PATH + "keyboard_quote.png"), preload(FOLDER_PATH + "keyboard_quote_outline.png")],
+	KEY_APOSTROPHE: [preload(FOLDER_PATH + "keyboard_apostrophe.png"), preload(FOLDER_PATH + "keyboard_apostrophe_outline.png")],
+	KEY_ASTERISK: [preload(FOLDER_PATH + "keyboard_asterisk.png"), preload(FOLDER_PATH + "keyboard_asterisk_outline.png")],
+	KEY_PLUS: [preload(FOLDER_PATH + "keyboard_plus.png"), preload(FOLDER_PATH + "keyboard_plus_outline.png")],
+	KEY_COMMA: [preload(FOLDER_PATH + "keyboard_comma.png"), preload(FOLDER_PATH + "keyboard_comma_outline.png")],
+	KEY_MINUS: [preload(FOLDER_PATH + "keyboard_minus.png"), preload(FOLDER_PATH + "keyboard_minus_outline.png")],
+	KEY_PERIOD: [preload(FOLDER_PATH + "keyboard_period.png"), preload(FOLDER_PATH + "keyboard_period_outline.png")],
+	KEY_SLASH: [preload(FOLDER_PATH + "keyboard_slash_forward.png"), preload(FOLDER_PATH + "keyboard_slash_forward_outline.png")],
+	KEY_BACKSLASH: [preload(FOLDER_PATH + "keyboard_slash_back.png"), preload(FOLDER_PATH + "keyboard_slash_back_outline.png")],
+	KEY_COLON: [preload(FOLDER_PATH + "keyboard_colon.png"), preload(FOLDER_PATH + "keyboard_colon_outline.png")],
+	KEY_SEMICOLON: [preload(FOLDER_PATH + "keyboard_semicolon.png"), preload(FOLDER_PATH + "keyboard_semicolon_outline.png")],
+	KEY_LESS: [preload(FOLDER_PATH + "keyboard_bracket_less.png"), preload(FOLDER_PATH + "keyboard_bracket_less_outline.png")],
+	KEY_EQUAL: [preload(FOLDER_PATH + "keyboard_equals.png"), preload(FOLDER_PATH + "keyboard_equals_outline.png")],
+	KEY_GREATER: [preload(FOLDER_PATH + "keyboard_bracket_greater.png"), preload(FOLDER_PATH + "keyboard_bracket_greater_outline.png")],
+	KEY_QUESTION: [preload(FOLDER_PATH + "keyboard_question.png"), preload(FOLDER_PATH + "keyboard_question_outline.png")],
+	KEY_BRACKETLEFT: [preload(FOLDER_PATH + "keyboard_bracket_open.png"), preload(FOLDER_PATH + "keyboard_bracket_open_outline.png")],
+	KEY_BRACKETRIGHT: [preload(FOLDER_PATH + "keyboard_bracket_close.png"), preload(FOLDER_PATH + "keyboard_bracket_close_outline.png")],
+	KEY_ASCIICIRCUM: [preload(FOLDER_PATH + "keyboard_caret.png"), preload(FOLDER_PATH + "keyboard_caret_outline.png")],
+	KEY_ASCIITILDE: [preload(FOLDER_PATH + "keyboard_tilde.png"), preload(FOLDER_PATH + "keyboard_tilde_outline.png")],
+}
+
+const MOUSE: Dictionary[MouseButton, Array] = { ##all the icons for the mouse
+	MOUSE_BUTTON_LEFT: [preload(FOLDER_PATH + "mouse_left.png"), preload(FOLDER_PATH + "mouse_left_outline.png")],
+	MOUSE_BUTTON_RIGHT: [preload(FOLDER_PATH + "mouse_right.png"), preload(FOLDER_PATH + "mouse_right_outline.png")],
+	MOUSE_BUTTON_MIDDLE: [preload(FOLDER_PATH + "mouse_scroll.png"), preload(FOLDER_PATH + "mouse_scroll_outline.png")],
+	MOUSE_BUTTON_WHEEL_UP: [preload(FOLDER_PATH + "mouse_scroll_up.png"), preload(FOLDER_PATH + "mouse_scroll_up_outline.png")],
+	MOUSE_BUTTON_WHEEL_DOWN: [preload(FOLDER_PATH + "mouse_scroll_down.png"), preload(FOLDER_PATH + "mouse_scroll_down_outline.png")],
+}
+
+##the icon for an input event
+static func get_icon(event: InputEvent, style: Style = Style.FILL) -> Texture2D:
+	var pair: Array = [] #the [fill, outline] pair
+	if event is InputEventKey: #if it's a key, get if from the keyboard
+		var key: InputEventKey = event as InputEventKey
+		var code: Key = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode #physical keycode is desired
+		pair = KEYS.get(code, [])
+	elif event is InputEventMouseButton: #if a mouse button, get it form the mouse
+		pair = MOUSE.get((event as InputEventMouseButton).button_index, [])
+	return pair[style] if not pair.is_empty() else null #return the icon based on the style choosen

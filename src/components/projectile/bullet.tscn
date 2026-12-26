@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dcefuyg2w438d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_na1g1"]
+size = Vector3(0.1, 0.1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_na1g1"]
+size = Vector3(0.1, 0.1, 0.2)
+
+[node name="Bullet" type="RigidBody3D" unique_id=425640641]
+mass = 5.0
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=663437431]
+shape = SubResource("BoxShape3D_na1g1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=254270893]
+mesh = SubResource("BoxMesh_na1g1")
